@@ -86,6 +86,10 @@ go build -gcflags="-trimpath" -ldflags="-s -w -X github.com/yhyj/wocker/general.
 
   管理 docker 镜像，可以指定镜像或交互式操作
 
+- `container`子命令
+
+  列出 docker 容器信息
+
 - `volume`子命令
 
   管理 docker 数据卷，可以指定卷或交互式操作

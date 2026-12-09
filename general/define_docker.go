@@ -15,6 +15,7 @@ import (
 	"io"
 	"os"
 
+	"github.com/docker/docker/api/types"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/image"
 	"github.com/docker/docker/api/types/volume"
@@ -47,6 +48,17 @@ func ListImages() ([]image.Summary, error) {
 //   - 错误信息
 func ListVolumes() (volume.ListResponse, error) {
 	return docker.VolumeList(ctx, volume.ListOptions{})
+}
+
+// ListContainers 列出所有 container
+//
+//   - 功能与命令 `docker ps -a` 一样，但显示效果不一样
+//
+// 返回：
+//   - container 列表
+//   - 错误信息
+func ListContainers() ([]types.Container, error) {
+	return docker.ContainerList(ctx, container.ListOptions{All: true})
 }
 
 // SaveImage 将指定 image 保存到存档文件
@@ -249,7 +261,6 @@ func LoadVolume(newVolumeName string, filePath string, archiveFile string) error
 //   - docker 客户端
 func dockerClient() *client.Client {
 	docker, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
-
 	if err != nil {
 		fileName, lineNo := GetCallerInfo()
 		color.Printf("%s %s %s\n", DangerText(ErrorInfoFlag), SecondaryText("[", fileName, ":", lineNo+1, "]"), err)
