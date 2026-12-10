@@ -81,5 +81,6 @@ const (
 
 // 表格边框/数据分隔线专用
 var (
-	BorderColor = lipgloss.AdaptiveColor{Light: "#7D56F4", Dark: "#A78BFA"} // 表格边框和数据分隔线颜色 - 紫色系
+	BorderColor    = lipgloss.AdaptiveColor{Light: "#7D56F4", Dark: "#A78BFA"} // 表格外边框颜色 - 紫色系
+	SeparatorColor = lipgloss.AdaptiveColor{Light: "#B39DFB", Dark: "#E4D7FF"} // 表格内部分隔线颜色 - 淡紫色
 )

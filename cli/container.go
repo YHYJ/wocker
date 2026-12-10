@@ -21,9 +21,6 @@ import (
 	"github.com/yhyj/wocker/general"
 )
 
-// containerIDMinViewLength 用于显示 container ID 的字符串的最小长度
-const containerIDMinViewLength = 6
-
 // ListContainers 输出所有 container 的信息
 func ListContainers() {
 	// 获取 container 列表
@@ -84,40 +81,23 @@ func ListContainers() {
 	dataTable.Rows(tableData...)      // 设置单元格
 
 	// 在不同 container 之间插入分隔线，同一 container 的多个端口之间不插入
-	if len(blockSizes) > 1 {
-		tableLines := strings.Split(strings.TrimSuffix(dataTable.String(), "\n"), "\n")
-		// 表格行数 = 上边框 + 表头 + 表头分隔线 + 数据行 + 下边框
-		if len(tableLines) == len(tableData)+4 {
-			renderedLines := append([]string{}, tableLines[:3]...)
-			rowIndex := 3
-			for index, blockSize := range blockSizes {
-				renderedLines = append(renderedLines, tableLines[rowIndex:rowIndex+blockSize]...)
-				rowIndex += blockSize
-				if index < len(blockSizes)-1 {
-					renderedLines = append(renderedLines, tableLines[2]) // 复用表头分隔线（同为紫色边框样式）
-				}
-			}
-			renderedLines = append(renderedLines, tableLines[rowIndex:]...)
-			PrintPaged(strings.Join(renderedLines, "\n"))
-			return
-		}
-	}
-
-	PrintPaged(dataTable.String())
+	PrintPaged(renderTableWithSeparators(dataTable, blockSizes))
 }
 
 // shortContainerID 获取 container ID 的短格式
+//
+//   - 与命令 `docker ps` 的默认显示位数一致
 //
 // 参数：
 //   - id: container ID
 //
 // 返回：
-//   - 截取前 containerIDMinViewLength 位的 container ID
+//   - 截取前 idMinViewLength 位的 container ID
 func shortContainerID(id string) string {
-	if len(id) <= containerIDMinViewLength {
+	if len(id) <= idMinViewLength {
 		return id
 	}
-	return id[:containerIDMinViewLength]
+	return id[:idMinViewLength]
 }
 
 // portKey 端口映射的唯一标识

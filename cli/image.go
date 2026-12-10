@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	idMinViewLength = 12 // 用于显示 image ID 的字符串的最小长度
+	idMinViewLength = 12 // 用于显示 image/container ID 的字符串的最小长度
 )
 
 // ListImages 输出所有 image 的信息
@@ -40,7 +40,7 @@ func ListImages() {
 		imageSize    string
 	)
 
-	tableHeader := []string{"Repository", "Tag", "ID", "Created", "Size"} // 表头
+	tableHeader := []string{"ID", "Repository", "Tag", "Created", "Size"} // 表头
 	tableData := [][]string{}                                             // 表数据
 	rowData := []string{}                                                 // 行数据
 	for _, image := range images {
@@ -60,14 +60,13 @@ func ListImages() {
 		imageCreated = general.UnixTime2TimeString(image.Created)
 		imageSize = color.Sprintf("%6.1f %s", originalSize, sizeUnit)
 		// 组装行数据
-		rowData = []string{imageRepo, imageTag, imageID, imageCreated, imageSize}
+		rowData = []string{imageID, imageRepo, imageTag, imageCreated, imageSize}
 		tableData = append(tableData, rowData)
 	}
 
 	dataTable := table.New()                                // 创建一个表格
 	dataTable.Border(lipgloss.RoundedBorder())              // 设置表格边框
 	dataTable.BorderStyle(general.BorderStyle)              // 设置表格边框样式
-	dataTable.BorderRow(true)                               // 设置数据行分隔线
 	dataTable.StyleFunc(func(row, col int) lipgloss.Style { // 按位置设置单元格样式
 		var style lipgloss.Style
 
@@ -81,7 +80,12 @@ func ListImages() {
 	dataTable.Headers(tableHeader...) // 设置表头
 	dataTable.Rows(tableData...)      // 设置单元格
 
-	PrintPaged(dataTable.String())
+	// 每个 image 占一行，行间插入分隔线
+	blockSizes := make([]int, len(tableData))
+	for index := range blockSizes {
+		blockSizes[index] = 1
+	}
+	PrintPaged(renderTableWithSeparators(dataTable, blockSizes))
 }
 
 // image 信息

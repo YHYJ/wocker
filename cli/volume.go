@@ -41,7 +41,6 @@ func ListVolumes() {
 	dataTable := table.New()                                // 创建一个表格
 	dataTable.Border(lipgloss.RoundedBorder())              // 设置表格边框
 	dataTable.BorderStyle(general.BorderStyle)              // 设置表格边框样式
-	dataTable.BorderRow(true)                               // 设置数据行分隔线
 	dataTable.StyleFunc(func(row, col int) lipgloss.Style { // 按位置设置单元格样式
 		var style lipgloss.Style
 
@@ -55,7 +54,12 @@ func ListVolumes() {
 	dataTable.Headers(tableHeader...) // 设置表头
 	dataTable.Rows(tableData...)      // 设置单元格
 
-	PrintPaged(dataTable.String())
+	// 每个 volume 占一行，行间插入分隔线
+	blockSizes := make([]int, len(tableData))
+	for index := range blockSizes {
+		blockSizes[index] = 1
+	}
+	PrintPaged(renderTableWithSeparators(dataTable, blockSizes))
 }
 
 var identity = "volume"
