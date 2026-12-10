@@ -81,7 +81,7 @@ func ListImages() {
 	dataTable.Headers(tableHeader...) // 设置表头
 	dataTable.Rows(tableData...)      // 设置单元格
 
-	color.Println(dataTable)
+	PrintPaged(dataTable.String())
 }
 
 // image 信息

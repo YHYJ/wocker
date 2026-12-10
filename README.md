@@ -101,3 +101,5 @@ go build -gcflags="-trimpath" -ldflags="-s -w -X github.com/yhyj/wocker/general.
 - `help`子命令
 
   查看程序帮助信息
+
+表格输出高度超过终端高度时，可进入滚动查看模式：`↑`/`↓`（或 `k`/`j`）逐行滚动，`PgUp`/`PgDn`（或空格）翻页，`Home`/`End` 跳到首/尾，`q`/`Esc`/`Enter` 退出

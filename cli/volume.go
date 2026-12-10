@@ -55,7 +55,7 @@ func ListVolumes() {
 	dataTable.Headers(tableHeader...) // 设置表头
 	dataTable.Rows(tableData...)      // 设置单元格
 
-	color.Println(dataTable)
+	PrintPaged(dataTable.String())
 }
 
 var identity = "volume"

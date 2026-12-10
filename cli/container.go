@@ -98,12 +98,12 @@ func ListContainers() {
 				}
 			}
 			renderedLines = append(renderedLines, tableLines[rowIndex:]...)
-			color.Println(strings.Join(renderedLines, "\n"))
+			PrintPaged(strings.Join(renderedLines, "\n"))
 			return
 		}
 	}
 
-	color.Println(dataTable)
+	PrintPaged(dataTable.String())
 }
 
 // shortContainerID 获取 container ID 的短格式
