@@ -74,8 +74,12 @@ const (
 // Notice: NEW
 const (
 	HeaderColor    = lipgloss.Color("#CCCCCC") // 表头颜色
-	BorderColor    = lipgloss.Color("#6C757D") // 边框颜色
 	ColumnOneColor = lipgloss.Color("#555555") // 第一列颜色
 
 	DefaultColor = lipgloss.Color("#FFFFFF") // 默认颜色
+)
+
+// 表格边框/数据分隔线专用
+var (
+	BorderColor = lipgloss.AdaptiveColor{Light: "#7D56F4", Dark: "#A78BFA"} // 表格边框和数据分隔线颜色 - 紫色系
 )

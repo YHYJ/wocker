@@ -18,5 +18,5 @@ import (
 var (
 	renderer    = lipgloss.NewRenderer(os.Stdout)                                                             // 创建一个 lipgloss 渲染器
 	HeaderStyle = renderer.NewStyle().Align(lipgloss.Center).Padding(0, 1).Bold(true).Foreground(HeaderColor) // 表头样式
-	BorderStyle = renderer.NewStyle().Foreground(BorderColor)                                                 // 边框样式
+	BorderStyle = renderer.NewStyle().Foreground(BorderColor)                                                 // 表格边框/数据分隔线样式（紫色系）
 )

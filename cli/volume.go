@@ -41,6 +41,7 @@ func ListVolumes() {
 	dataTable := table.New()                                // 创建一个表格
 	dataTable.Border(lipgloss.RoundedBorder())              // 设置表格边框
 	dataTable.BorderStyle(general.BorderStyle)              // 设置表格边框样式
+	dataTable.BorderRow(true)                               // 设置数据行分隔线
 	dataTable.StyleFunc(func(row, col int) lipgloss.Style { // 按位置设置单元格样式
 		var style lipgloss.Style
 
